@@ -3,53 +3,147 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>개인정보 처리방침</title>
+  <meta name="description" content="델퍼 영상통화의 개인정보 수집 항목, 이용 목적, 외부 서비스, 보관 및 삭제와 이용자 권리를 안내합니다.">
+  <title>개인정보처리방침 | 델퍼 영상통화</title>
   <style>
-    body {
-      font-family: "Noto Sans KR", sans-serif;
-      margin: 30px;
-      line-height: 1.6;
-      background-color: #f9f9f9;
-      color: #333;
-    }
-    h1, h2 {
-      color: #1a73e8;
-    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f9f9f9; color: #242424; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.8; }
+    main { max-width: 900px; margin: 0 auto; padding: 40px 20px 56px; }
+    h1, h2 { color: #1558ab; line-height: 1.4; }
+    h1 { font-size: 1.9rem; margin: 12px 0 20px; }
+    h2 { font-size: 1.25rem; margin-top: 0; }
+    section { margin-top: 24px; padding: 24px; background: #fff; border: 1px solid #ddd; border-radius: 12px; }
+    a { color: #1558ab; overflow-wrap: anywhere; }
+    a:focus-visible { outline: 3px solid #1558ab; outline-offset: 4px; }
+    li + li { margin-top: 8px; }
+    .table-scroll { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+    th, td { padding: 12px; border: 1px solid #ddd; text-align: left; vertical-align: top; }
+    th { background: #f2f6fc; }
+    footer { margin-top: 28px; color: #555; }
+    @media (max-width: 480px) { section { padding: 20px 16px; } h1 { font-size: 1.6rem; } }
   </style>
 </head>
 <body>
-  <h1>개인정보 처리방침</h1>
+  <!-- 게시 전 운영자 확인:
+    1. 개인정보처리자 법적 명칭 및 개인정보 보호 담당자를 확정할 것.
+    2. 아래 로그 90일 보관은 운영 기준 제안이며 Firestore TTL/삭제 작업을 확인할 것.
+    3. Analytics 실제 수집 활성화 여부, 콘솔 보관 기간 및 광고 관련 설정을 확인할 것.
+    4. Google/Firebase 및 Metered의 실제 처리 지역, 국외 이전 항목·시점·방법·기간을
+       계약/콘솔 기준으로 확정하고 필요한 고지와 동의를 마련할 것.
+    5. 회원탈퇴만으로 rooms/app_logs 등이 모두 삭제되지 않으므로 이메일 접수 후
+       관련 데이터까지 삭제하는 운영 절차를 갖출 것.
+    본 문서는 코드 확인에 근거한 초안이며 이 주석만으로 미확정 사항이 해결되지는 않음.
+  -->
+  <main>
+    <header>
+      <p>델퍼 영상통화 - 키오스크·디지털 도움</p>
+      <h1>개인정보처리방침</h1>
+      <p>델퍼 운영팀(이하 “운영자”)은 델퍼 영상통화(이하 “앱”) 이용자의 개인정보를 보호하기 위해 개인정보의 처리 항목과 목적, 외부 서비스 이용, 보관 및 삭제 절차를 안내합니다.</p>
+      <p><strong>최종 업데이트일: 2026년 11월 27일</strong></p>
+    </header>
 
-  <p>본 애플리케이션(이하 "앱")은 사용자의 개인정보를 중요하게 생각하며, 아래와 같은 정책을 통해 개인정보를 보호합니다.</p>
+    <section aria-labelledby="collection">
+      <h2 id="collection">1. 처리하는 개인정보와 이용 목적</h2>
+      <p>이용자가 회원가입·로그인·프로필 등록·친구 요청·통화·메모 입력 등의 기능을 이용할 때 정보를 직접 제공하거나, 서비스 제공에 필요한 정보가 자동으로 생성되어 처리됩니다.</p>
+      <div class="table-scroll">
+        <table>
+          <caption>기능별 개인정보 처리 항목과 목적</caption>
+          <thead><tr><th scope="col">기능</th><th scope="col">처리 항목</th><th scope="col">이용 목적</th></tr></thead>
+          <tbody>
+            <tr><td>회원가입 및 로그인</td><td>이메일 주소, Firebase 사용자 ID, 로그인 제공자와 해당 제공자의 사용자 식별자, 인증 토큰, 이메일 인증 상태. 이메일 가입 시 비밀번호는 Firebase Authentication에서 처리됩니다.</td><td>계정 생성, 본인 인증, 로그인 유지, 계정 연결 및 탈퇴 처리</td></tr>
+            <tr><td>프로필 및 설정</td><td>닉네임, 선택한 프로필 이미지 및 기기 내 파일 경로, 사용자 역할, 상담 대상 순서 등 설정</td><td>사용자 구분, 프로필 표시, 상담 요청 대상 관리</td></tr>
+            <tr><td>친구 및 통화 요청</td><td>친구 요청 발신·수신 사용자 ID, 요청 상태, 거절 기록, 알림 토큰과 통화 요청 정보</td><td>친구 등록·관리, 요청 전달 및 알림 발송</td></tr>
+            <tr><td>영상·음성 통화</td><td>사용자가 켠 카메라 영상과 마이크 음성, IP 주소 등 연결 정보, 통화방 식별자, 연결 설정 및 통화 시작·종료 시각</td><td>통화 연결, 실시간 영상·음성 전달, 상담 이력 제공</td></tr>
+            <tr><td>상담 기록 및 메모</td><td>상담 참여자 정보, 통화 시각, 사용자가 입력한 상담 메모</td><td>상담 내역 조회 및 메모 보관</td></tr>
+            <tr><td>진단 및 서비스 운영</td><td>앱·기기·운영체제 정보, 설치 식별자, 접속·이용 이벤트, 오류 메시지·스택, 연결 상태, 로그에 포함되는 사용자 ID·이메일·닉네임 및 통화방 식별자</td><td>오류 분석, 서비스 품질 개선, 장애 대응 및 운영</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>프로필 이미지와 메모는 이용자가 선택하여 제공하는 정보입니다. 해당 기능을 이용하지 않아도 그 밖의 기능을 이용할 수 있습니다. 가입·인증이나 통화 연결에 필요한 정보를 제공하지 않으면 관련 기능 이용이 제한될 수 있습니다.</p>
+    </section>
 
-  <h2>1. 수집하는 정보</h2>
-  <ul>
-    <li><strong>카메라 접근:</strong> 영상 통화를 위해 사용자의 카메라에 접근합니다.</li>
-    <li><strong>마이크 접근:</strong> 음성 통화를 위해 사용자의 마이크에 접근합니다.</li>
-    <li><strong>인터넷 연결 정보:</strong> 통화 연결을 위한 네트워크 정보가 필요합니다.</li>
-    <li><strong>기기 정보:</strong> 오류 추적 및 품질 개선을 위해 익명 기기 정보를 수집할 수 있습니다.</li>
-  </ul>
-  <p>이 정보는 저장되지 않으며, 영상 및 음성 데이터는 서버에 저장되지 않고 실시간으로만 전송됩니다.</p>
+    <section aria-labelledby="media">
+      <h2 id="media">2. 영상·음성 및 기기 내 데이터</h2>
+      <p>통화 영상과 음성은 WebRTC를 통해 상대방에게 실시간으로 전달됩니다. 현재 앱의 서버에 통화 영상·음성 원본을 녹화 파일로 업로드하는 기능은 확인되지 않으며, 상담 이력과 메모 등은 별도로 서버에 저장됩니다.</p>
+      <p>기기에는 로그인 상태, 프로필 관련 정보, 앱 설정 등이 저장될 수 있습니다. 기기에 별도로 저장된 이미지·녹화 파일·복사본은 저장 위치에 따라 직접 삭제해야 할 수 있습니다. 통화 상대방이 별도로 보관한 자료는 운영자가 원격으로 삭제할 수 없습니다.</p>
+      <p>비밀번호, 인증번호, 결제 정보 등 민감한 내용이 통화 영상이나 상담 메모에 포함되지 않도록 주의해주세요.</p>
+    </section>
 
-  <h2>2. 정보의 이용 목적</h2>
-  <p>수집된 정보는 다음의 목적에만 사용됩니다:</p>
-  <ul>
-    <li>영상/음성 통화 기능 제공</li>
-    <li>서비스 개선을 위한 오류 추적</li>
-  </ul>
+    <section aria-labelledby="sharing">
+      <h2 id="sharing">3. 다른 이용자에게 표시되는 정보</h2>
+      <p>친구 검색·추가와 친구 요청 화면에는 닉네임과 이메일 등 프로필 정보가 표시될 수 있습니다. 통화 요청 수신자와 통화 상대방에게는 요청자 정보 및 통화 연결에 필요한 정보가 전달되며, 연결된 상대방은 사용자가 켠 영상과 음성을 받을 수 있습니다.</p>
+      <p>상담 대상에서 친구 외 상담사나 전체 사용자를 선택하면 친구가 아닌 이용자에게도 통화 요청과 요청자 정보가 전달될 수 있습니다. 공유 범위는 앱의 상담 대상 설정을 확인해주세요.</p>
+      <p>운영자는 개인정보를 판매하지 않습니다. 서비스 제공에 필요한 외부 처리 및 사용자가 요청한 상호작용은 아래 내용에 따르며, 별도의 제공이 필요한 경우 적용 법령에 따라 고지·동의 등 필요한 절차를 진행합니다.</p>
+    </section>
 
-  <h2>3. 제3자 제공</h2>
-  <p>앱은 수집된 정보를 외부에 제공하거나 판매하지 않습니다.</p>
+    <section aria-labelledby="providers">
+      <h2 id="providers">4. 외부 서비스 및 SDK</h2>
+      <p>앱에는 다음 외부 서비스가 사용되거나 관련 SDK가 포함되어 있습니다. 단순히 “익명 정보만 수집한다”거나 “외부 전송이 없다”는 의미는 아니며, 처리 항목은 사용하는 기능과 SDK 설정에 따라 달라집니다.</p>
+      <ul>
+        <li><strong>Google Firebase:</strong> Authentication으로 계정·인증 정보를, Cloud Firestore로 프로필·친구·상담·알림·진단 기록을, Cloud Functions와 Cloud Messaging으로 요청 알림과 알림 토큰을 처리합니다.</li>
+        <li><strong>Firebase Crashlytics 및 Google Analytics for Firebase:</strong> SDK가 포함되어 있으며 활성화된 경우 설치·기기 정보, 앱 이용 이벤트 및 오류·진단 정보를 처리할 수 있습니다.</li>
+        <li><strong>Google 로그인 및 카카오 로그인:</strong> 사용자가 선택한 로그인 제공자가 인증을 수행하고 앱은 허용된 범위의 계정 정보와 인증 토큰을 받습니다.</li>
+        <li><strong>Metered STUN/TURN:</strong> 기기 간 통화 연결과 중계를 위해 IP 주소, 포트 등 네트워크 연결 정보를 처리합니다. 중계되는 WebRTC 영상·음성은 암호화되어 전달됩니다.</li>
+      </ul>
+      <p>외부 서비스의 인프라 구성에 따라 데이터가 대한민국 외 지역에서 처리될 수 있습니다. 처리 위치와 보관 정책은 서비스 및 프로젝트 설정에 따라 달라집니다. 관련 문의는 아래 연락처로 접수할 수 있습니다.</p>
+      <ul>
+        <li><a href="https://firebase.google.com/support/privacy">Firebase 개인정보 및 보안 안내</a></li>
+        <li><a href="https://policies.google.com/privacy?hl=ko">Google 개인정보처리방침</a></li>
+        <li><a href="https://www.kakao.com/policy/privacy">카카오 개인정보처리방침</a></li>
+        <li><a href="https://www.metered.ca/privacy-policy/">Metered 개인정보처리방침</a></li>
+      </ul>
+    </section>
 
-  <h2>4. 보안</h2>
-  <p>앱은 수집된 정보를 안전하게 보호하기 위해 암호화 및 접근 제한 등의 조치를 취합니다.</p>
+    <section aria-labelledby="retention">
+      <h2 id="retention">5. 보관 기간 및 파기</h2>
+      <ul>
+        <li><strong>계정·프로필·설정·친구 정보:</strong> 계정 유지 중 보관하며, 탈퇴 또는 확인된 삭제 요청에 따라 삭제합니다.</li>
+        <li><strong>상담 기록·메모·알림 등 계정 관련 정보:</strong> 서비스 이용 중 보관하며, 삭제 요청 처리 시 해당 계정을 식별할 수 있는 정보를 삭제하거나 익명화합니다. 본인과 타인이 함께 참여한 기록은 다른 이용자의 정보와 구분하여 처리합니다.</li>
+        <li><strong>운영자가 보관하는 앱 로그:</strong> 수집 시점부터 최대 90일 보관 후 삭제하는 것을 운영 기준으로 합니다. 계정 삭제 요청 시 해당 계정을 식별할 수 있는 로그는 삭제하거나 익명화합니다.</li>
+        <li><strong>외부 진단·분석 데이터:</strong> SDK 제공자의 정책과 실제 콘솔 설정에 따라 보관됩니다. Firebase Crashlytics는 공식 안내상 진단 데이터 등을 90일 보관한 뒤 삭제 절차를 시작합니다. Analytics 데이터는 별도의 보관 설정이 적용됩니다.</li>
+        <li><strong>삭제 요청 접수 정보:</strong> 본인 확인과 요청 처리 및 결과 안내를 위해 사용하며 처리 완료 후 불필요한 개인정보를 삭제합니다.</li>
+      </ul>
+      <p>파기 대상 전자정보는 삭제 등으로 더 이상 서비스에서 이용할 수 없도록 처리합니다. 기기 내 별도 파일은 저장 방식에 따라 직접 삭제해야 할 수 있습니다.</p>
+    </section>
 
-  <h2>5. 사용자의 권리</h2>
-  <p>사용자는 언제든지 앱을 삭제하여 개인정보 수집을 중단할 수 있습니다.</p>
+    <section aria-labelledby="security">
+      <h2 id="security">6. 개인정보 보호 조치</h2>
+      <p>Firebase와 로그인 API 등 서버 통신은 HTTPS/TLS를 사용하며, WebRTC 영상·음성은 DTLS-SRTP 방식으로 전송 중 암호화됩니다. 운영자는 계정 및 서버 접근 권한을 관리합니다.</p>
+      <p>전송 중 암호화가 모든 기기 내 파일의 암호화를 의미하지는 않습니다. 기기와 계정의 비밀번호를 안전하게 관리해주세요.</p>
+    </section>
 
-  <h2>6. 변경사항 고지</h2>
-  <p>본 개인정보처리방침은 변경될 수 있으며, 변경 시 앱 내 공지를 통해 고지합니다.</p>
+    <section aria-labelledby="permissions">
+      <h2 id="permissions">7. 접근 권한과 이용자 선택</h2>
+      <ul>
+        <li><strong>카메라·마이크:</strong> 영상·음성 통화 및 선택한 사진 촬영 기능에 사용합니다. 거부하면 해당 기능을 사용할 수 없습니다.</li>
+        <li><strong>알림:</strong> 통화 요청 등 알림을 전달합니다. 거부하면 요청 알림을 받지 못할 수 있습니다.</li>
+        <li><strong>사진·저장공간:</strong> 운영체제와 사용하는 기능에 따라 프로필 사진 선택이나 기기 내 파일 접근에 사용됩니다.</li>
+      </ul>
+      <p>기기 설정에서 권한을 변경할 수 있습니다. 앱에는 GPS를 이용해 정확한 위치를 다른 이용자에게 공유하는 기능은 없지만, 통화 연결과 외부 SDK 처리 과정에서는 IP 주소 등 네트워크 정보가 처리될 수 있습니다.</p>
+    </section>
 
-  <p><strong>최종 업데이트일:</strong> 2025년 6월 26일</p>
+    <section aria-labelledby="rights">
+      <h2 id="rights">8. 열람·정정·삭제 및 계정 탈퇴</h2>
+      <p>이용자는 앱에서 프로필을 확인·수정하고, 마이페이지의 회원탈퇴 기능으로 탈퇴를 진행할 수 있습니다. 계정과 관련 데이터의 삭제 요청은 앱 설치나 로그인 없이도 접수할 수 있습니다.</p>
+      <p><strong><a href="delete-account.html">계정 및 데이터 삭제 요청 안내</a></strong></p>
+      <p>앱을 삭제하는 것만으로 서버 계정이 삭제되지는 않습니다. 상담 기록·메모·로그 등 추가 삭제가 필요하거나 탈퇴 기능을 사용할 수 없는 경우 아래 이메일로 요청해주세요.</p>
+      <p>개인정보 열람, 정정, 처리 정지 또는 삭제를 요청하면 계정 소유를 확인한 뒤 필요한 조치를 진행하고 결과를 안내합니다. 비밀번호나 일회용 인증번호는 보내지 마세요.</p>
+    </section>
+
+    <section aria-labelledby="contact">
+      <h2 id="contact">9. 개인정보 문의</h2>
+      <p>담당: 델퍼 운영팀</p>
+      <p>이메일: <a href="mailto:delperapplication@gmail.com">delperapplication@gmail.com</a></p>
+      <p>문의할 때 가입 이메일과 요청 사항을 알려주세요. 신분증이나 통화 내용 등 불필요한 민감정보는 첨부하지 마세요.</p>
+    </section>
+
+    <section aria-labelledby="changes">
+      <h2 id="changes">10. 방침 변경</h2>
+      <p>서비스 기능, 데이터 처리 또는 관련 법령의 변경에 따라 이 방침이 수정될 수 있습니다. 변경 사항은 본 페이지에서 확인할 수 있으며, 중요한 변경은 앱 내 공지 등으로 안내하고 필요한 경우 별도 동의를 받습니다.</p>
+    </section>
+
+    <footer><p>최종 업데이트: 2026년 11월 27일</p></footer>
+  </main>
 </body>
 </html>
